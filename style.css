@@ -191,7 +191,8 @@ body {
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     z-index: 100;
-    min-width: 220px;
+    min-width: 200px;
+    max-width: 90vw;
     padding: 8px 0;
 }
 
@@ -205,18 +206,23 @@ body {
 
 #filterMenu {
     left: 320px;
+    max-height: 400px;
+    overflow-y: auto;
 }
 
 .dropdown-item {
     width: 100%;
-    padding: 10px 16px;
+    padding: 8px 14px;
     border: none;
     background: none;
     text-align: left;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 13px;
     color: #2D3748;
     transition: background 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .dropdown-item:hover {
@@ -232,12 +238,12 @@ body {
 .dropdown-divider {
     height: 1px;
     background: #E2E8F0;
-    margin: 8px 0;
+    margin: 6px 0;
 }
 
 .dropdown-label {
-    padding: 8px 16px;
-    font-size: 12px;
+    padding: 6px 14px;
+    font-size: 11px;
     color: #718096;
     font-weight: 600;
     text-transform: uppercase;
@@ -308,6 +314,8 @@ body {
     transition: all 0.3s;
     cursor: pointer;
     position: relative;
+    overflow: hidden;
+    word-wrap: break-word;
 }
 
 .task-card:hover {
@@ -320,12 +328,14 @@ body {
     justify-content: space-between;
     align-items: flex-start;
     margin-bottom: 12px;
+    overflow: hidden;
 }
 
 .task-badges {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
+    max-width: 100%;
 }
 
 .badge {
@@ -372,6 +382,9 @@ body {
     font-weight: 600;
     margin: 12px 0 8px 0;
     color: #2D3748;
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .task-description {
@@ -381,6 +394,9 @@ body {
     margin-bottom: 12px;
     max-height: 3em;
     overflow: hidden;
+    word-wrap: break-word;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .task-description.expanded {
@@ -610,6 +626,14 @@ body {
     .form-row {
         grid-template-columns: 1fr;
     }
+    
+    #sortMenu,
+    #filterMenu {
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 250px;
+        max-width: calc(100vw - 40px);
+    }
 }
 
 @media (max-width: 480px) {
@@ -624,5 +648,24 @@ body {
     
     .search-bar input {
         width: 100%;
+    }
+    
+    .filters {
+        padding: 16px;
+        gap: 8px;
+    }
+    
+    .filter-btn {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+    
+    #sortMenu,
+    #filterMenu {
+        top: 180px;
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 200px;
+        max-width: calc(100vw - 32px);
     }
 }

@@ -62,10 +62,13 @@
 
         <!-- Menú de Ordenar -->
         <div class="dropdown-menu" id="sortMenu">
-            <button class="dropdown-item" data-sort="date-new">Fecha: Más reciente primero</button>
-            <button class="dropdown-item" data-sort="date-old">Fecha: Más antigua primero</button>
-            <button class="dropdown-item" data-sort="priority-high">Prioridad: Alta → Baja</button>
-            <button class="dropdown-item" data-sort="priority-low">Prioridad: Baja → Alta</button>
+            <div class="dropdown-label">Por Fecha:</div>
+            <button class="dropdown-item" data-sort="date-new">Más recientes primero</button>
+            <button class="dropdown-item" data-sort="date-old">Más antiguas primero</button>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-label">Por Prioridad:</div>
+            <button class="dropdown-item" data-sort="priority-high">Alta → Baja</button>
+            <button class="dropdown-item" data-sort="priority-low">Baja → Alta</button>
         </div>
 
         <!-- Menú de Filtrar -->
