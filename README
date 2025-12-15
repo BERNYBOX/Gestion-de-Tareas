@@ -1,0 +1,47 @@
+# Tasky - Sistema de Gestión de Tareas
+
+## Cómo usar GitHub Pages
+
+1. Crea un repositorio en GitHub (puede ser público)
+2. Sube los 3 archivos a la raíz del repositorio: `index.html`, `style.css`, `script.js`
+3. Ve a Settings > Pages
+4. En "Branch" selecciona "main" y carpeta "/ (root)"
+5. Click en "Save"
+6. Espera 2-3 minutos y accede al link que GitHub te proporciona
+7. Cualquier persona con ese link puede usar la aplicación
+
+## Estructura del JSON
+
+Las tareas se guardan en localStorage con la clave `tasks` y tienen esta estructura:
+
+```json
+[
+  {
+    "id": "1702834567890",
+    "title": "User Flow",
+    "description": "Designing a dashboard involves creating a visual interface...",
+    "subject": "UI Design",
+    "priority": "high",
+    "dueDate": "2025-12-23",
+    "status": "in-progress",
+    "createdAt": "2025-12-15T10:30:00.000Z"
+  }
+]
+```
+
+**Campos:**
+- `id`: Identificador único (timestamp)
+- `title`: Título de la tarea
+- `description`: Descripción detallada
+- `subject`: Materia o área
+- `priority`: "low", "medium" o "high"
+- `dueDate`: Fecha de entrega (formato YYYY-MM-DD)
+- `status`: "in-progress", "completed" o "overdue"
+- `createdAt`: Fecha de creación (ISO 8601)
+
+**Cómo funciona:**
+- Cuando creas una tarea, se guarda en el array de `tasks`
+- Al editar, se busca por `id` y se actualizan sus campos
+- Al eliminar, se filtra el array quitando esa tarea
+- Todo se guarda en localStorage del navegador automáticamente
+- Los datos persisten al cerrar y abrir el navegador

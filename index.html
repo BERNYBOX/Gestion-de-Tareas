@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasky - Sistema de Gestión de Tareas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">📋</span>
+            <h2>Tasky</h2>
+        </div>
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active">
+                <span class="icon">🏠</span>
+                Dashboard
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon"></span>
+                Tasks
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon"></span>
+                Calendar
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon"></span>
+                Members
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="🔍 Search tasks">
+            </div>
+            <div class="header-actions">
+                <div class="avatars-group">
+                    <div class="avatar" style="background: #FF6B6B;">A</div>
+                    <div class="avatar" style="background: #4ECDC4;">B</div>
+                    <div class="avatar" style="background: #FFD93D;">C</div>
+                    <div class="avatar" style="background: #95E1D3;">D</div>
+                </div>
+                <button class="btn-add-task" id="addTaskBtn">+ Agregar tarea</button>
+            </div>
+        </header>
+
+        <!-- Filtros -->
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">👁 Vista Previa</button>
+            <button class="filter-btn" data-filter="sort" id="sortBtn">📊 Ordenar</button>
+            <button class="filter-btn" data-filter="filter" id="filterBtn">🔽 Filtrar</button>
+        </div>
+
+        <!-- Menú de Ordenar -->
+        <div class="dropdown-menu" id="sortMenu">
+            <button class="dropdown-item" data-sort="date-new">Fecha: Más reciente primero</button>
+            <button class="dropdown-item" data-sort="date-old">Fecha: Más antigua primero</button>
+            <button class="dropdown-item" data-sort="priority-high">Prioridad: Alta → Baja</button>
+            <button class="dropdown-item" data-sort="priority-low">Prioridad: Baja → Alta</button>
+        </div>
+
+        <!-- Menú de Filtrar -->
+        <div class="dropdown-menu" id="filterMenu">
+            <button class="dropdown-item" data-filter-type="all">Ver todas</button>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-label">Por Prioridad:</div>
+            <button class="dropdown-item" data-filter-type="priority" data-filter-value="high">Alta</button>
+            <button class="dropdown-item" data-filter-type="priority" data-filter-value="medium">Media</button>
+            <button class="dropdown-item" data-filter-type="priority" data-filter-value="low">Baja</button>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-label">Por Materia:</div>
+            <div id="subjectFilterList"></div>
+        </div>
+
+        <!-- Contenedor de Columnas -->
+        <div class="columns-container">
+            
+            <!-- Columna: In Progress -->
+            <div class="column">
+                <div class="column-header">
+                    <h3>En Progreso <span class="count" id="progressCount">0</span></h3>
+                    <button class="column-menu">⋮</button>
+                </div>
+                <div class="tasks-list" id="inProgressList"></div>
+            </div>
+
+            <!-- Columna: Completed Task -->
+            <div class="column">
+                <div class="column-header">
+                    <h3>Completadas <span class="count" id="completedCount">0</span></h3>
+                    <button class="column-menu">⋮</button>
+                </div>
+                <div class="tasks-list" id="completedList"></div>
+            </div>
+
+            <!-- Columna: Over-Due -->
+            <div class="column">
+                <div class="column-header">
+                    <h3>Vencidas <span class="count" id="overdueCount">0</span></h3>
+                    <button class="column-menu">⋮</button>
+                </div>
+                <div class="tasks-list" id="overdueList"></div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Modal para Crear/Editar Tarea -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Nueva Tarea</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <form id="taskForm">
+                <input type="hidden" id="taskId">
+                
+                <div class="form-group">
+                    <label>Título de la tarea</label>
+                    <input type="text" id="taskTitle" required placeholder="Ej: User Flow">
+                </div>
+
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="taskDescription" rows="4" required placeholder="Describe la tarea en detalle..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Materia/Área</label>
+                        <input type="text" id="taskSubject" required placeholder="Ej: UI Design">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fecha de entrega</label>
+                        <input type="date" id="taskDueDate" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Prioridad</label>
+                        <select id="taskPriority" required>
+                            <option value="low">Baja</option>
+                            <option value="medium">Media</option>
+                            <option value="high">Alta</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Estado</label>
+                        <select id="taskStatus" required>
+                            <option value="in-progress">En Progreso</option>
+                            <option value="completed">Completada</option>
+                            <option value="overdue">Vencida</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" id="cancelBtn">Cancelar</button>
+                    <button type="submit" class="btn-save">Guardar Tarea</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Vincular JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
