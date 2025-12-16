@@ -263,7 +263,7 @@ body {
     background: white;
     border-radius: 12px;
     padding: 16px;
-    min-height: 400px;
+    height: fit-content;
 }
 
 .column-header {
@@ -345,9 +345,6 @@ body {
     font-weight: 600;
 }
 
-.badge-priority {
-    text-transform: uppercase;
-}
 
 .badge-priority.high {
     background: #FFE5E5;
@@ -599,22 +596,13 @@ body {
     .columns-container {
         grid-template-columns: repeat(2, 1fr);
     }
+    
+    .sidebar {
+        display: none;
+    }
 }
 
 @media (max-width: 768px) {
-    .sidebar {
-        width: 80px;
-    }
-    
-    .logo h2,
-    .nav-item span:not(.icon) {
-        display: none;
-    }
-    
-    .nav-item {
-        justify-content: center;
-    }
-    
     .columns-container {
         grid-template-columns: 1fr;
     }
